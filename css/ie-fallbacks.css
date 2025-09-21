@@ -1,0 +1,90 @@
+/* Fallbacks для Internet Explorer 11 та старших браузерів */
+
+/* CSS Grid fallback для IE11 */
+@supports not (display: grid) {
+  .hero__container,
+  .about__grid,
+  .contact__grid {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .services__grid,
+  .portfolio__grid {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  
+  .services__grid > *,
+  .portfolio__grid > * {
+    flex: 1 1 calc(50% - 20px);
+    margin: 10px;
+  }
+}
+
+/* Flexbox fallback */
+@supports not (display: flex) {
+  .nav__container {
+    display: block;
+    overflow: hidden;
+  }
+  
+  .nav__logo {
+    float: left;
+  }
+  
+  .nav__list {
+    float: right;
+  }
+  
+  .hero__buttons {
+    text-align: center;
+  }
+  
+  .hero__buttons .btn {
+    display: inline-block;
+    margin: 5px;
+  }
+}
+
+/* Custom Properties fallback */
+.header {
+  background-color: rgba(255, 255, 255, 0.95);
+}
+
+.hero {
+  background-color: #f9fafb;
+}
+
+.btn--primary {
+  background-color: #6366f1;
+  color: white;
+}
+
+.btn--secondary {
+  background-color: transparent;
+  color: #6366f1;
+  border: 2px solid #6366f1;
+}
+
+/* Transform fallback */
+@media screen and (-ms-high-contrast: active), (-ms-high-contrast: none) {
+  .service-card:hover {
+    margin-top: -4px;
+  }
+  
+  .portfolio-item:hover {
+    margin-top: -8px;
+  }
+}
+
+/* Object-fit fallback */
+@supports not (object-fit: cover) {
+  .hero__image-placeholder,
+  .about__image-placeholder,
+  .portfolio-item__placeholder {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+}

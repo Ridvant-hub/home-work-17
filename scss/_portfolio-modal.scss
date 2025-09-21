@@ -1,0 +1,334 @@
+// Portfolio Modal Styles
+.portfolio-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: $z-modal;
+  opacity: 0;
+  visibility: hidden;
+  transition: all $transition-duration-normal $transition-timing;
+  
+  &.active {
+    opacity: 1;
+    visibility: visible;
+    
+    .portfolio-modal__content {
+      transform: translateY(0) scale(1);
+    }
+  }
+  
+  &__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba($black, 0.8);
+    backdrop-filter: blur(10px);
+    cursor: pointer;
+  }
+  
+  &__content {
+    position: relative;
+    max-width: 1200px;
+    max-height: 90vh;
+    margin: 5vh auto;
+    background: $white;
+    border-radius: $border-radius-xl;
+    box-shadow: $shadow-2xl;
+    overflow: hidden;
+    transform: translateY(50px) scale(0.95);
+    transition: all $transition-duration-normal $transition-timing;
+    
+    @include mobile {
+      margin: 2vh 1rem;
+      max-height: 96vh;
+    }
+  }
+  
+  &__close {
+    position: absolute;
+    top: $spacing-4;
+    right: $spacing-4;
+    width: 40px;
+    height: 40px;
+    @include flex-center;
+    background: rgba($black, 0.1);
+    border: none;
+    border-radius: $border-radius-full;
+    color: $gray-600;
+    font-size: $font-size-lg;
+    cursor: pointer;
+    transition: all $transition-duration-normal $transition-timing;
+    z-index: 10;
+    
+    &:hover {
+      background: rgba($black, 0.2);
+      color: $gray-900;
+      transform: scale(1.1);
+    }
+  }
+  
+  &__header {
+    padding: $spacing-8 $spacing-8 $spacing-6;
+    border-bottom: 1px solid $gray-200;
+    
+    @include mobile {
+      padding: $spacing-6 $spacing-4 $spacing-4;
+    }
+  }
+  
+  &__title {
+    font-size: $font-size-3xl;
+    font-weight: $font-weight-bold;
+    color: $gray-900;
+    margin-bottom: $spacing-4;
+    
+    @include mobile {
+      font-size: $font-size-2xl;
+    }
+  }
+  
+  &__tags {
+    @include flex-center;
+    gap: $spacing-2;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+  
+  &__tag {
+    padding: $spacing-1 $spacing-3;
+    background: linear-gradient(135deg, $primary-color, $secondary-color);
+    color: $white;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-medium;
+    border-radius: $border-radius-full;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  
+  &__body {
+    padding: 0;
+    max-height: calc(90vh - 200px);
+    overflow-y: auto;
+    
+    @include desktop-up {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  
+  &__gallery {
+    padding: $spacing-8;
+    background: $gray-50;
+    
+    @include mobile {
+      padding: $spacing-4;
+    }
+  }
+  
+  &__main-image {
+    margin-bottom: $spacing-6;
+    border-radius: $border-radius-lg;
+    overflow: hidden;
+    box-shadow: $shadow-lg;
+    
+    img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      transition: transform $transition-duration-normal $transition-timing;
+      
+      &:hover {
+        transform: scale(1.02);
+      }
+      
+      @include tablet-up {
+        height: 400px;
+      }
+    }
+  }
+  
+  &__thumbnails {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    gap: $spacing-3;
+  }
+  
+  &__thumbnail {
+    height: 80px;
+    border-radius: $border-radius;
+    overflow: hidden;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all $transition-duration-normal $transition-timing;
+    
+    &:hover,
+    &.active {
+      border-color: $primary-color;
+      transform: translateY(-2px);
+    }
+    
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+  
+  &__info {
+    padding: $spacing-8;
+    
+    @include mobile {
+      padding: $spacing-4;
+    }
+    
+    h3 {
+      font-size: $font-size-xl;
+      font-weight: $font-weight-semibold;
+      color: $gray-900;
+      margin-bottom: $spacing-4;
+      position: relative;
+      
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: -8px;
+        left: 0;
+        width: 40px;
+        height: 3px;
+        background: linear-gradient(90deg, $primary-color, $secondary-color);
+        border-radius: $border-radius-full;
+      }
+    }
+  }
+  
+  &__description {
+    margin-bottom: $spacing-8;
+    
+    p {
+      color: $gray-600;
+      line-height: $line-height-relaxed;
+    }
+  }
+  
+  &__details {
+    margin-bottom: $spacing-8;
+  }
+  
+  &__detail-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $spacing-4;
+    
+    @include tablet-up {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  
+  &__features {
+    margin-bottom: $spacing-8;
+    
+    ul {
+      list-style: none;
+      
+      li {
+        position: relative;
+        padding-left: $spacing-6;
+        margin-bottom: $spacing-3;
+        color: $gray-600;
+        
+        &::before {
+          content: '✓';
+          position: absolute;
+          left: 0;
+          color: $secondary-color;
+          font-weight: $font-weight-bold;
+          font-size: $font-size-lg;
+        }
+      }
+    }
+  }
+  
+  &__actions {
+    @include flex-center;
+    gap: $spacing-4;
+    flex-wrap: wrap;
+    
+    .btn {
+      min-width: 160px;
+      
+      @include mobile {
+        min-width: 120px;
+        font-size: $font-size-sm;
+      }
+    }
+  }
+}
+
+.detail-item {
+  @include flex-between;
+  padding: $spacing-3 0;
+  border-bottom: 1px solid $gray-100;
+  
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.detail-label {
+  font-weight: $font-weight-medium;
+  color: $gray-700;
+}
+
+.detail-value {
+  color: $gray-600;
+  text-align: right;
+  
+  @include mobile {
+    max-width: 60%;
+  }
+}
+
+// Portfolio item image styles
+.portfolio-item {
+  &__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform $transition-duration-normal $transition-timing;
+  }
+  
+  &__image {
+    position: relative;
+    height: 250px;
+    overflow: hidden;
+    border-radius: $border-radius-lg;
+    
+    @include tablet-up {
+      height: 280px;
+    }
+  }
+  
+  &__link {
+    background: none;
+    border: none;
+    width: 50px;
+    height: 50px;
+    @include flex-center;
+    background-color: rgba($white, 0.9);
+    color: $primary-color;
+    border-radius: $border-radius-full;
+    font-size: $font-size-lg;
+    transition: all $transition-duration-normal $transition-timing;
+    cursor: pointer;
+    
+    &:hover {
+      background-color: $primary-color;
+      color: $white;
+      transform: scale(1.1);
+    }
+  }
+}

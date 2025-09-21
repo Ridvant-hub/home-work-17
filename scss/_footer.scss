@@ -1,0 +1,143 @@
+.footer {
+  background: linear-gradient(135deg, $gray-900, $gray-800);
+  color: $white;
+  padding: $spacing-16 0 $spacing-8;
+  
+  &__content {
+    @include container;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $spacing-12;
+    margin-bottom: $spacing-12;
+    
+    @include tablet-up {
+      grid-template-columns: 1fr 1fr;
+      gap: $spacing-16;
+    }
+    
+    @include desktop-up {
+      grid-template-columns: 1fr 2fr;
+    }
+  }
+  
+  &__logo {
+    text-align: center;
+    
+    @include tablet-up {
+      text-align: left;
+    }
+    
+    h3 {
+      background: linear-gradient(135deg, $primary-light, $secondary-light);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: $font-size-2xl;
+      font-weight: $font-weight-bold;
+      margin-bottom: $spacing-4;
+    }
+    
+    p {
+      color: $gray-300;
+      font-size: $font-size-lg;
+    }
+  }
+  
+  &__links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $spacing-8;
+    
+    @include mobile {
+      grid-template-columns: 1fr;
+      gap: $spacing-6;
+      text-align: center;
+    }
+    
+    @include tablet-up {
+      text-align: left;
+    }
+  }
+  
+  &__column {
+    h4 {
+      color: $white;
+      font-size: $font-size-lg;
+      font-weight: $font-weight-semibold;
+      margin-bottom: $spacing-4;
+      position: relative;
+      
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: -8px;
+        left: 0;
+        width: 30px;
+        height: 2px;
+        background: linear-gradient(90deg, $primary-color, $secondary-color);
+        border-radius: $border-radius-full;
+        
+        @include mobile {
+          left: 50%;
+          transform: translateX(-50%);
+        }
+        
+        @include tablet-up {
+          left: 0;
+          transform: none;
+        }
+      }
+    }
+    
+    ul {
+      li {
+        margin-bottom: $spacing-3;
+        
+        a {
+          color: $gray-300;
+          font-size: $font-size-base;
+          transition: all $transition-duration-normal $transition-timing;
+          position: relative;
+          
+          &:hover {
+            color: $primary-light;
+            padding-left: $spacing-2;
+          }
+          
+          &::before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, $primary-color, $secondary-color);
+            transition: width $transition-duration-normal $transition-timing;
+          }
+          
+          &:hover::before {
+            width: 4px;
+          }
+        }
+      }
+    }
+  }
+  
+  &__bottom {
+    @include container;
+    padding-top: $spacing-8;
+    border-top: 1px solid $gray-700;
+    text-align: center;
+    
+    p {
+      color: $gray-400;
+      font-size: $font-size-sm;
+      margin: 0;
+      
+      @include tablet-up {
+        font-size: $font-size-base;
+      }
+    }
+  }
+}

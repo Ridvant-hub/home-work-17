@@ -1,0 +1,275 @@
+.about {
+  @extend .section;
+  background: 
+    linear-gradient(135deg, rgba(255, 236, 210, 0.9), rgba(252, 182, 159, 0.9)),
+    url('https://images.unsplash.com/photo-1557804506-669a67965ba0?ixlib=rb-4.0.3&auto=format&fit=crop&w=2074&q=80');
+  background-size: cover, cover;
+  background-position: center, center;
+  background-attachment: fixed;
+  animation: aboutPhotoEffect 25s ease-in-out infinite;
+  position: relative;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image:
+      radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.3) 2px, transparent 2px),
+      radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.2) 1px, transparent 1px),
+      radial-gradient(circle at 60% 40%, rgba(255, 255, 255, 0.25) 1.5px, transparent 1.5px);
+    background-size: 80px 80px, 60px 60px, 100px 100px;
+    animation: sparkleMove 25s linear infinite;
+    opacity: 0.6;
+  }
+  
+  &::after {
+    content: '';
+    position: absolute;
+    top: 10%;
+    right: 5%;
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: pulse 6s ease-in-out infinite, drift 20s ease-in-out infinite;
+  }
+  
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $spacing-12;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+    
+    @include desktop-up {
+      grid-template-columns: 1fr 1fr;
+      gap: $spacing-16;
+    }
+  }
+  
+  &__content {
+    @include desktop-up {
+      order: 1;
+    }
+  }
+  
+  &__title {
+    color: $gray-900;
+    margin-bottom: $spacing-6;
+    position: relative;
+    
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 50px;
+      height: 3px;
+      background: linear-gradient(90deg, $primary-color, $secondary-color);
+      border-radius: $border-radius-full;
+      
+      @include mobile {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+    }
+    
+    @include mobile {
+      text-align: center;
+    }
+  }
+  
+  &__text {
+    color: $gray-600;
+    line-height: $line-height-relaxed;
+    margin-bottom: $spacing-8;
+    
+    @include mobile {
+      text-align: center;
+    }
+  }
+  
+  &__stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: $spacing-6;
+    
+    @include mobile {
+      gap: $spacing-4;
+    }
+  }
+  
+  &__image {
+    @include flex-center;
+    
+    @include desktop-up {
+      order: 2;
+    }
+  }
+  
+  &__image-placeholder {
+    width: 350px;
+    height: 350px;
+    @include flex-center;
+    background: linear-gradient(135deg, $secondary-color, $primary-color);
+    border-radius: $border-radius-2xl;
+    color: $white;
+    font-size: 100px;
+    box-shadow: $shadow-xl;
+    position: relative;
+    overflow: hidden;
+    
+    @include tablet-up {
+      width: 400px;
+      height: 400px;
+      font-size: 120px;
+    }
+    
+    @include mobile {
+      width: 280px;
+      height: 280px;
+      font-size: 80px;
+    }
+    
+    // Decorative elements
+    &::before {
+      content: '';
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 60px;
+      height: 60px;
+      background: rgba($white, 0.1);
+      border-radius: $border-radius-full;
+      animation: float 4s ease-in-out infinite;
+    }
+    
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 30px;
+      left: 30px;
+      width: 40px;
+      height: 40px;
+      background: rgba($white, 0.15);
+      border-radius: $border-radius-full;
+      animation: float 6s ease-in-out infinite reverse;
+    }
+    
+    i {
+      position: relative;
+      z-index: 1;
+      animation: bounce 3s infinite;
+    }
+  }
+}
+
+.stat {
+  text-align: center;
+  padding: $spacing-4;
+  background-color: $white;
+  border-radius: $border-radius-lg;
+  box-shadow: $shadow-sm;
+  transition: all $transition-duration-normal $transition-timing;
+  
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-md;
+  }
+  
+  &__number {
+    display: block;
+    font-size: $font-size-2xl;
+    font-weight: $font-weight-bold;
+    background: linear-gradient(135deg, $primary-color, $secondary-color);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: $spacing-2;
+    
+    @include tablet-up {
+      font-size: $font-size-3xl;
+    }
+    
+    @include mobile {
+      font-size: $font-size-xl;
+    }
+  }
+  
+  &__label {
+    display: block;
+    font-size: $font-size-sm;
+    color: $gray-600;
+    font-weight: $font-weight-medium;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    
+    @include tablet-up {
+      font-size: $font-size-base;
+    }
+  }
+}
+
+// Animations
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-10px);
+  }
+  60% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes aboutPhotoEffect {
+  0% {
+    background-position: center center, center top;
+    filter: brightness(1) contrast(1) sepia(0);
+  }
+  25% {
+    background-position: center center, left center;
+    filter: brightness(1.1) contrast(1.05) sepia(0.1);
+  }
+  50% {
+    background-position: center center, center bottom;
+    filter: brightness(1.2) contrast(1.1) sepia(0.2);
+  }
+  75% {
+    background-position: center center, right center;
+    filter: brightness(1.1) contrast(1.05) sepia(0.1);
+  }
+  100% {
+    background-position: center center, center top;
+    filter: brightness(1) contrast(1) sepia(0);
+  }
+}
+
+@keyframes sparkleMove {
+  0% {
+    background-position: 0% 0%, 0% 0%, 0% 0%;
+  }
+  100% {
+    background-position: 100% 100%, -100% -100%, 50% -50%;
+  }
+}
+
+@keyframes drift {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(-30px, -20px);
+  }
+  50% {
+    transform: translate(20px, -30px);
+  }
+  75% {
+    transform: translate(-10px, 20px);
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "home-work-18-web-project",
+  "version": "1.0.0",
+  "description": "Повнофункціональний веб-проєкт з SCSS, респонсивним дизайном та динамічними елементами",
+  "main": "index.html",
+  "scripts": {
+    "sass": "sass scss/style.scss css/style.css --style=expanded --source-map",
+    "sass:watch": "sass scss/style.scss css/style.css --watch --style=expanded --source-map",
+    "sass:build": "sass scss/style.scss css/style.css --style=compressed --no-source-map",
+    "serve": "python -m http.server 8000",
+    "validate:html": "echo 'Відвідайте https://validator.w3.org/ для валідації HTML'",
+    "validate:css": "echo 'Відвідайте https://jigsaw.w3.org/css-validator/ для валідації CSS'",
+    "test": "echo 'Запустіть браузер та перевірте функціональність'"
+  },
+  "keywords": [
+    "html",
+    "css",
+    "scss",
+    "sass",
+    "responsive",
+    "javascript",
+    "web-development",
+    "frontend"
+  ],
+  "author": "Student",
+  "license": "MIT",
+  "devDependencies": {},
+  "dependencies": {},
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead",
+    "not ie 11"
+  ]
+}

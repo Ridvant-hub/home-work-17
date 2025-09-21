@@ -1,0 +1,193 @@
+.contact {
+  @extend .section;
+  background: 
+    linear-gradient(135deg, rgba(255, 236, 210, 0.9), rgba(168, 237, 234, 0.9)),
+    url('https://images.unsplash.com/photo-1486312338219-ce68e2c6b5d6?ixlib=rb-4.0.3&auto=format&fit=crop&w=2072&q=80');
+  background-size: cover, cover;
+  background-position: center, center;
+  background-attachment: fixed;
+  animation: contactPhotoZoom 30s ease-in-out infinite alternate;
+  position: relative;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+      linear-gradient(45deg, rgba(255,255,255,0.15) 25%, transparent 25%),
+      linear-gradient(-45deg, rgba(255,255,255,0.15) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, rgba(255,255,255,0.15) 75%),
+      linear-gradient(-45deg, transparent 75%, rgba(255,255,255,0.15) 75%);
+    background-size: 40px 40px;
+    background-position: 0 0, 0 20px, 20px -20px, -20px 0px;
+    animation: slidePattern 25s linear infinite;
+    opacity: 0.4;
+  }
+  
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $spacing-12;
+    position: relative;
+    z-index: 1;
+    
+    @include desktop-up {
+      grid-template-columns: 1fr 1fr;
+      gap: $spacing-16;
+    }
+  }
+  
+  &__info {
+    @include desktop-up {
+      order: 1;
+    }
+  }
+  
+  &__title {
+    color: $gray-900;
+    margin-bottom: $spacing-8;
+    position: relative;
+    
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 50px;
+      height: 3px;
+      background: linear-gradient(90deg, $primary-color, $secondary-color);
+      border-radius: $border-radius-full;
+      
+      @include mobile {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+    }
+    
+    @include mobile {
+      text-align: center;
+    }
+  }
+  
+  &__item {
+    @include flex-center;
+    gap: $spacing-4;
+    margin-bottom: $spacing-6;
+    padding: $spacing-4;
+    background-color: $gray-50;
+    border-radius: $border-radius-lg;
+    transition: all $transition-duration-normal $transition-timing;
+    
+    @include mobile {
+      justify-content: center;
+    }
+    
+    &:hover {
+      background-color: $primary-color;
+      color: $white;
+      transform: translateX(8px);
+      
+      i {
+        color: $white;
+        transform: scale(1.1);
+      }
+    }
+    
+    i {
+      font-size: $font-size-xl;
+      color: $primary-color;
+      transition: all $transition-duration-normal $transition-timing;
+      width: 24px;
+      text-align: center;
+    }
+    
+    span {
+      font-weight: $font-weight-medium;
+      color: $gray-700;
+      transition: color $transition-duration-normal $transition-timing;
+    }
+  }
+  
+  &__social {
+    @include flex-center;
+    gap: $spacing-4;
+    margin-top: $spacing-8;
+    
+    @include mobile {
+      justify-content: center;
+    }
+    
+    @include desktop-up {
+      justify-content: flex-start;
+    }
+  }
+  
+  &__form {
+    background-color: $gray-50;
+    padding: $spacing-8;
+    border-radius: $border-radius-xl;
+    box-shadow: $shadow-sm;
+    
+    @include desktop-up {
+      order: 2;
+    }
+    
+    @include tablet-up {
+      padding: $spacing-10;
+    }
+  }
+}
+
+// Animation for contact section
+@keyframes contactPhotoZoom {
+  0% {
+    background-position: center center, center center;
+    transform: scale(1);
+    filter: brightness(1) contrast(1) blur(0px);
+  }
+  50% {
+    background-position: center center, center center;
+    transform: scale(1.05);
+    filter: brightness(1.1) contrast(1.05) blur(0.5px);
+  }
+  100% {
+    background-position: center center, center center;
+    transform: scale(1);
+    filter: brightness(1) contrast(1) blur(0px);
+  }
+}
+
+@keyframes slidePattern {
+  0% {
+    background-position: 0 0, 0 20px, 20px -20px, -20px 0px;
+  }
+  100% {
+    background-position: 40px 40px, 40px 60px, 60px 20px, 20px 40px;
+  }
+}
+
+.social-link {
+  width: 50px;
+  height: 50px;
+  @include flex-center;
+  background-color: $white;
+  color: $gray-600;
+  border-radius: $border-radius-full;
+  font-size: $font-size-xl;
+  box-shadow: $shadow-sm;
+  transition: all $transition-duration-normal $transition-timing;
+  
+  &:hover {
+    color: $white;
+    transform: translateY(-4px);
+    box-shadow: $shadow-lg;
+    
+    &:nth-child(1) { background-color: #1877f2; } // Facebook
+    &:nth-child(2) { background-color: #1da1f2; } // Twitter
+    &:nth-child(3) { background-color: #0077b5; } // LinkedIn
+    &:nth-child(4) { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); } // Instagram
+  }
+}

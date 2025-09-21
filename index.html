@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сучасний веб-проєкт</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="nav__container">
+                <div class="nav__logo">
+                    <h2>WebProject</h2>
+                </div>
+                
+                <ul class="nav__list" id="nav-list">
+                    <li class="nav__item">
+                        <a href="#home" class="nav__link nav__link--active">Головна</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="#about" class="nav__link">Про нас</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="#services" class="nav__link">Послуги</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="#portfolio" class="nav__link">Портфоліо</a>
+                    </li>
+                    <li class="nav__item">
+                        <a href="#contact" class="nav__link">Контакти</a>
+                    </li>
+                </ul>
+
+                <div class="nav__toggle" id="nav-toggle">
+                    <span class="nav__toggle-line"></span>
+                    <span class="nav__toggle-line"></span>
+                    <span class="nav__toggle-line"></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <!-- Floating magical elements -->
+            <div class="floating-shape"></div>
+            <div class="floating-shape"></div>
+            <div class="floating-shape"></div>
+            <div class="floating-shape"></div>
+            
+            <!-- Sparkling stars -->
+            <div class="star" style="top: 20%; left: 30%;"></div>
+            <div class="star" style="top: 40%; left: 70%;"></div>
+            <div class="star" style="top: 60%; left: 20%;"></div>
+            <div class="star" style="top: 80%; left: 80%;"></div>
+            <div class="star" style="top: 30%; left: 50%;"></div>
+            <div class="star" style="top: 70%; left: 40%;"></div>
+            <div class="star" style="top: 10%; left: 60%;"></div>
+            <div class="star" style="top: 90%; left: 10%;"></div>
+            
+            <!-- Geometric shapes -->
+            <div class="geo-shape triangle" style="top: 25%; left: 15%;"></div>
+            <div class="geo-shape diamond" style="top: 45%; left: 85%;"></div>
+            <div class="geo-shape hexagon" style="top: 65%; left: 60%;"></div>
+            <div class="geo-shape triangle" style="top: 85%; left: 30%;"></div>
+            <div class="geo-shape diamond" style="top: 15%; left: 80%;"></div>
+            
+            <div class="hero__container">
+                <div class="hero__content">
+                    <h1 class="hero__title">
+                        Створюємо <span class="hero__title--accent">сучасні</span> веб-рішення
+                    </h1>
+                    <p class="hero__description">
+                        Професійна розробка веб-сайтів з використанням найсучасніших технологій та інноваційних підходів
+                    </p>
+                    <div class="hero__buttons">
+                        <a href="#portfolio" class="btn btn--primary">Наші роботи</a>
+                        <a href="#contact" class="btn btn--secondary">Зв'язатися</a>
+                    </div>
+                </div>
+                <div class="hero__image">
+                    <div class="hero__image-placeholder">
+                        <i class="fas fa-code"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about" id="about">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Про нас</h2>
+                    <p class="section-subtitle">Команда професіоналів з багаторічним досвідом</p>
+                </div>
+                
+                <div class="about__grid">
+                    <div class="about__content">
+                        <h3 class="about__title">Наша місія</h3>
+                        <p class="about__text">
+                            Ми створюємо якісні веб-рішення, що допомагають бізнесу розвиватися у цифровому світі. 
+                            Наша команда поєднує креативність з технічною експертизою.
+                        </p>
+                        <div class="about__stats">
+                            <div class="stat">
+                                <span class="stat__number">50+</span>
+                                <span class="stat__label">Проєктів</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat__number">5+</span>
+                                <span class="stat__label">Років досвіду</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat__number">100%</span>
+                                <span class="stat__label">Задоволених клієнтів</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about__image">
+                        <div class="about__image-placeholder">
+                            <i class="fas fa-users"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="services" id="services">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Наші послуги</h2>
+                    <p class="section-subtitle">Повний спектр веб-розробки</p>
+                </div>
+
+                <div class="services__grid">
+                    <div class="service-card">
+                        <div class="service-card__icon">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <h3 class="service-card__title">Веб-розробка</h3>
+                        <p class="service-card__description">
+                            Створення сучасних та функціональних веб-сайтів з використанням найновіших технологій
+                        </p>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-card__icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3 class="service-card__title">Респонсивний дизайн</h3>
+                        <p class="service-card__description">
+                            Адаптивна верстка, що забезпечує відмінний вигляд на всіх пристроях
+                        </p>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-card__icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h3 class="service-card__title">SEO оптимізація</h3>
+                        <p class="service-card__description">
+                            Оптимізація для пошукових систем та покращення видимості у Google
+                        </p>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-card__icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <h3 class="service-card__title">Швидкість завантаження</h3>
+                        <p class="service-card__description">
+                            Оптимізація продуктивності для швидкого завантаження сторінок
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Section -->
+        <section class="portfolio" id="portfolio">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Портфоліо</h2>
+                    <p class="section-subtitle">Наші останні роботи</p>
+                </div>
+
+                <!-- Portfolio Tabs -->
+                <div class="portfolio__tabs">
+                    <button class="tab-btn tab-btn--active" data-tab="all">Всі</button>
+                    <button class="tab-btn" data-tab="web">Веб-сайти</button>
+                    <button class="tab-btn" data-tab="mobile">Мобільні додатки</button>
+                    <button class="tab-btn" data-tab="design">Дизайн</button>
+                </div>
+
+                <!-- Portfolio Grid -->
+                <div class="portfolio__grid">
+                    <div class="portfolio-item" data-category="web" data-project="corporate">
+                        <div class="portfolio-item__image">
+                            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Корпоративний сайт" class="portfolio-item__img">
+                            <div class="portfolio-item__overlay">
+                                <h4 class="portfolio-item__title">TechCorp Solutions</h4>
+                                <p class="portfolio-item__description">Корпоративний веб-сайт з CMS</p>
+                                <button class="portfolio-item__link" onclick="openPortfolioModal('corporate')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-item" data-category="mobile" data-project="fitness">
+                        <div class="portfolio-item__image">
+                            <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Фітнес додаток" class="portfolio-item__img">
+                            <div class="portfolio-item__overlay">
+                                <h4 class="portfolio-item__title">FitTracker App</h4>
+                                <p class="portfolio-item__description">Мобільний додаток для фітнесу</p>
+                                <button class="portfolio-item__link" onclick="openPortfolioModal('fitness')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-item" data-category="design" data-project="dashboard">
+                        <div class="portfolio-item__image">
+                            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Dashboard дизайн" class="portfolio-item__img">
+                            <div class="portfolio-item__overlay">
+                                <h4 class="portfolio-item__title">Analytics Dashboard</h4>
+                                <p class="portfolio-item__description">UI/UX дизайн панелі управління</p>
+                                <button class="portfolio-item__link" onclick="openPortfolioModal('dashboard')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-item" data-category="web" data-project="ecommerce">
+                        <div class="portfolio-item__image">
+                            <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Інтернет-магазин" class="portfolio-item__img">
+                            <div class="portfolio-item__overlay">
+                                <h4 class="portfolio-item__title">ShopStyle Store</h4>
+                                <p class="portfolio-item__description">E-commerce платформа</p>
+                                <button class="portfolio-item__link" onclick="openPortfolioModal('ecommerce')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-item" data-category="web" data-project="restaurant">
+                        <div class="portfolio-item__image">
+                            <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Сайт ресторану" class="portfolio-item__img">
+                            <div class="portfolio-item__overlay">
+                                <h4 class="portfolio-item__title">Bella Vista Restaurant</h4>
+                                <p class="portfolio-item__description">Сайт ресторану з бронюванням</p>
+                                <button class="portfolio-item__link" onclick="openPortfolioModal('restaurant')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-item" data-category="mobile" data-project="travel">
+                        <div class="portfolio-item__image">
+                            <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Travel додаток" class="portfolio-item__img">
+                            <div class="portfolio-item__overlay">
+                                <h4 class="portfolio-item__title">TravelGuide App</h4>
+                                <p class="portfolio-item__description">Мобільний гід для мандрівників</p>
+                                <button class="portfolio-item__link" onclick="openPortfolioModal('travel')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact" id="contact">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Зв'яжіться з нами</h2>
+                    <p class="section-subtitle">Готові втілити ваші ідеї в життя</p>
+                </div>
+
+                <div class="contact__grid">
+                    <div class="contact__info">
+                        <h3 class="contact__title">Контактна інформація</h3>
+                        <div class="contact__item">
+                            <i class="fas fa-envelope"></i>
+                            <span>info@webproject.com</span>
+                        </div>
+                        <div class="contact__item">
+                            <i class="fas fa-phone"></i>
+                            <span>+380 (123) 456-78-90</span>
+                        </div>
+                        <div class="contact__item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Київ, Україна</span>
+                        </div>
+                        <div class="contact__social">
+                            <a href="#" class="social-link">
+                                <i class="fab fa-facebook"></i>
+                            </a>
+                            <a href="#" class="social-link">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="social-link">
+                                <i class="fab fa-linkedin"></i>
+                            </a>
+                            <a href="#" class="social-link">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <form class="contact__form">
+                        <div class="form-group">
+                            <input type="text" class="form-input" placeholder="Ваше ім'я" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" class="form-input" placeholder="Ваш email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" class="form-input" placeholder="Тема повідомлення" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea class="form-textarea" placeholder="Ваше повідомлення" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn--primary btn--full">Відправити повідомлення</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Portfolio Modal -->
+    <div class="portfolio-modal" id="portfolio-modal">
+        <div class="portfolio-modal__overlay" onclick="closePortfolioModal()"></div>
+        <div class="portfolio-modal__content">
+            <button class="portfolio-modal__close" onclick="closePortfolioModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div class="portfolio-modal__header">
+                <h2 class="portfolio-modal__title" id="modal-title">Назва проєкту</h2>
+                <div class="portfolio-modal__tags" id="modal-tags">
+                    <!-- Tags will be inserted here -->
+                </div>
+            </div>
+            
+            <div class="portfolio-modal__body">
+                <div class="portfolio-modal__gallery">
+                    <div class="portfolio-modal__main-image">
+                        <img id="modal-main-image" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZjNmNGY2Ii8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxOCIgZmlsbD0iIzZiNzI4MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPkxvYWRpbmcuLi48L3RleHQ+PC9zdmc+" alt="Project Image">
+                    </div>
+                    <div class="portfolio-modal__thumbnails" id="modal-thumbnails">
+                        <!-- Thumbnails will be inserted here -->
+                    </div>
+                </div>
+                
+                <div class="portfolio-modal__info">
+                    <div class="portfolio-modal__description">
+                        <h3>Опис проєкту</h3>
+                        <p id="modal-description">Детальний опис проєкту...</p>
+                    </div>
+                    
+                    <div class="portfolio-modal__details">
+                        <h3>Деталі</h3>
+                        <div class="portfolio-modal__detail-grid">
+                            <div class="detail-item">
+                                <span class="detail-label">Клієнт:</span>
+                                <span class="detail-value" id="modal-client">-</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Дата:</span>
+                                <span class="detail-value" id="modal-date">-</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Категорія:</span>
+                                <span class="detail-value" id="modal-category">-</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Технології:</span>
+                                <span class="detail-value" id="modal-technologies">-</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="portfolio-modal__features">
+                        <h3>Ключові особливості</h3>
+                        <ul id="modal-features">
+                            <!-- Features will be inserted here -->
+                        </ul>
+                    </div>
+                    
+                    <div class="portfolio-modal__actions">
+                        <a href="#" id="modal-live-link" class="btn btn--primary" target="_blank" rel="noopener">
+                            <i class="fas fa-external-link-alt"></i>
+                            Переглянути проєкт
+                        </a>
+                        <a href="#" id="modal-github-link" class="btn btn--secondary" target="_blank" rel="noopener">
+                            <i class="fab fa-github"></i>
+                            Код на GitHub
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__content">
+                <div class="footer__logo">
+                    <h3>WebProject</h3>
+                    <p>Створюємо майбутнє разом</p>
+                </div>
+                <div class="footer__links">
+                    <div class="footer__column">
+                        <h4>Компанія</h4>
+                        <ul>
+                            <li><a href="#about">Про нас</a></li>
+                            <li><a href="#services">Послуги</a></li>
+                            <li><a href="#portfolio">Портфоліо</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer__column">
+                        <h4>Контакти</h4>
+                        <ul>
+                            <li><a href="#contact">Зв'язатися</a></li>
+                            <li><a href="#">Підтримка</a></li>
+                            <li><a href="#">FAQ</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; 2024 WebProject. Всі права захищені.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+</body>
+</html>

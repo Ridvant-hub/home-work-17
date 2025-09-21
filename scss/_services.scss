@@ -1,0 +1,223 @@
+.services {
+  @extend .section;
+  background: 
+    linear-gradient(135deg, rgba(168, 237, 234, 0.85), rgba(254, 214, 227, 0.85)),
+    url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=2072&q=80');
+  background-size: cover, cover;
+  background-position: center, center;
+  background-attachment: fixed;
+  animation: servicesPhotoMove 35s linear infinite;
+  position: relative;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+      radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.4) 2px, transparent 2px),
+      radial-gradient(circle at 75% 75%, rgba(255, 255, 255, 0.3) 1px, transparent 1px),
+      radial-gradient(circle at 50% 10%, rgba(255, 255, 255, 0.35) 1.5px, transparent 1.5px),
+      radial-gradient(circle at 10% 90%, rgba(255, 255, 255, 0.25) 2px, transparent 2px);
+    background-size: 70px 70px, 40px 40px, 90px 90px, 60px 60px;
+    animation: magicalSparkle 30s linear infinite;
+    opacity: 0.8;
+  }
+  
+  &::after {
+    content: '';
+    position: absolute;
+    top: 5%;
+    left: 10%;
+    width: 100px;
+    height: 100px;
+    background: conic-gradient(from 0deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.3));
+    border-radius: 50%;
+    animation: spinGlow 12s linear infinite, float 8s ease-in-out infinite;
+  }
+  
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $spacing-8;
+    position: relative;
+    z-index: 1;
+    
+    @include mobile-up {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    
+    @include desktop-up {
+      grid-template-columns: repeat(4, 1fr);
+      gap: $spacing-6;
+    }
+  }
+}
+
+.service-card {
+  @include card;
+  padding: $spacing-8;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid $gray-100;
+  
+  // Hover effect background
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba($primary-color, 0.05), transparent);
+    transition: left $transition-duration-slow $transition-timing;
+  }
+  
+  &:hover {
+    border-color: $primary-color;
+    
+    &::before {
+      left: 100%;
+    }
+    
+    .service-card__icon {
+      transform: scale(1.1) rotate(5deg);
+      background: linear-gradient(135deg, $primary-color, $secondary-color);
+      
+      i {
+        color: $white;
+      }
+    }
+    
+    .service-card__title {
+      color: $primary-color;
+    }
+  }
+  
+  &__icon {
+    width: 80px;
+    height: 80px;
+    @include flex-center;
+    background: linear-gradient(135deg, $gray-100, $gray-200);
+    border-radius: $border-radius-2xl;
+    margin: 0 auto $spacing-6;
+    transition: all $transition-duration-normal $transition-timing;
+    
+    i {
+      font-size: 32px;
+      color: $primary-color;
+      transition: color $transition-duration-normal $transition-timing;
+    }
+    
+    @include tablet-up {
+      width: 90px;
+      height: 90px;
+      
+      i {
+        font-size: 36px;
+      }
+    }
+  }
+  
+  &__title {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-semibold;
+    color: $gray-900;
+    margin-bottom: $spacing-4;
+    transition: color $transition-duration-normal $transition-timing;
+    
+    @include mobile {
+      font-size: $font-size-lg;
+    }
+  }
+  
+  &__description {
+    font-size: $font-size-base;
+    color: $gray-600;
+    line-height: $line-height-relaxed;
+    
+    @include mobile {
+      font-size: $font-size-sm;
+    }
+  }
+  
+  // Staggered animation on scroll
+  &:nth-child(1) { animation-delay: 0.1s; }
+  &:nth-child(2) { animation-delay: 0.2s; }
+  &:nth-child(3) { animation-delay: 0.3s; }
+  &:nth-child(4) { animation-delay: 0.4s; }
+}
+
+// Services animations
+@keyframes servicesPhotoMove {
+  0% {
+    background-position: center center, 0% 0%;
+    filter: brightness(1) contrast(1) hue-rotate(0deg);
+  }
+  25% {
+    background-position: center center, 100% 25%;
+    filter: brightness(1.05) contrast(1.02) hue-rotate(5deg);
+  }
+  50% {
+    background-position: center center, 75% 100%;
+    filter: brightness(1.1) contrast(1.05) hue-rotate(10deg);
+  }
+  75% {
+    background-position: center center, 25% 75%;
+    filter: brightness(1.05) contrast(1.02) hue-rotate(5deg);
+  }
+  100% {
+    background-position: center center, 0% 0%;
+    filter: brightness(1) contrast(1) hue-rotate(0deg);
+  }
+}
+
+@keyframes servicesPulse {
+  0% {
+    filter: brightness(1) contrast(1) hue-rotate(0deg);
+  }
+  100% {
+    filter: brightness(1.1) contrast(1.05) hue-rotate(10deg);
+  }
+}
+
+@keyframes magicalSparkle {
+  0% {
+    background-position: 0% 0%, 0% 0%, 0% 0%, 0% 0%;
+    transform: scale(1);
+  }
+  25% {
+    background-position: 25% 25%, -25% 25%, 50% -50%, 75% 75%;
+    transform: scale(1.02);
+  }
+  50% {
+    background-position: 50% 50%, -50% 50%, 100% -100%, 150% 150%;
+    transform: scale(1);
+  }
+  75% {
+    background-position: 75% 75%, -75% 75%, 150% -150%, 225% 225%;
+    transform: scale(0.98);
+  }
+  100% {
+    background-position: 100% 100%, -100% 100%, 200% -200%, 300% 300%;
+    transform: scale(1);
+  }
+}
+
+@keyframes spinGlow {
+  0% {
+    transform: rotate(0deg) scale(1);
+    opacity: 0.3;
+  }
+  50% {
+    transform: rotate(180deg) scale(1.1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+    opacity: 0.3;
+  }
+}

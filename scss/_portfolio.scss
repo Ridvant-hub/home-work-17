@@ -1,0 +1,261 @@
+.portfolio {
+  @extend .section;
+  background: 
+    linear-gradient(135deg, rgba(210, 153, 194, 0.8), rgba(254, 249, 215, 0.8)),
+    url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+  background-size: cover, cover;
+  background-position: center, center;
+  background-attachment: fixed;
+  animation: portfolioPhotoSlide 40s ease-in-out infinite;
+  position: relative;
+  overflow: hidden;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: 
+      radial-gradient(circle at 25% 25%, rgba(255,255,255,0.15) 2px, transparent 2px),
+      radial-gradient(circle at 75% 75%, rgba(255,255,255,0.1) 1px, transparent 1px);
+    background-size: 80px 80px, 50px 50px;
+    animation: rotate 60s linear infinite;
+    opacity: 0.6;
+  }
+  
+  &::after {
+    content: '';
+    position: absolute;
+    top: 20%;
+    right: 10%;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: pulse 8s ease-in-out infinite;
+  }
+  
+  &__tabs {
+    @include flex-center;
+    gap: $spacing-4;
+    margin-bottom: $spacing-12;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+    
+    @include mobile {
+      gap: $spacing-2;
+      margin-bottom: $spacing-8;
+    }
+  }
+  
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $spacing-8;
+    position: relative;
+    z-index: 1;
+    
+    @include mobile-up {
+      grid-template-columns: repeat(2, 1fr);
+      gap: $spacing-6;
+    }
+    
+    @include desktop-up {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+}
+
+.tab-btn {
+  @include button-base;
+  background-color: $white;
+  color: $gray-600;
+  border: 2px solid $gray-200;
+  font-size: $font-size-sm;
+  padding: $spacing-2 $spacing-4;
+  
+  @include tablet-up {
+    font-size: $font-size-base;
+    padding: $spacing-3 $spacing-6;
+  }
+  
+  &:hover {
+    border-color: $primary-color;
+    color: $primary-color;
+    transform: translateY(-1px);
+  }
+  
+  &--active {
+    background-color: $primary-color;
+    color: $white;
+    border-color: $primary-color;
+    
+    &:hover {
+      background-color: $primary-dark;
+      border-color: $primary-dark;
+    }
+  }
+}
+
+.portfolio-item {
+  position: relative;
+  border-radius: $border-radius-lg;
+  overflow: hidden;
+  box-shadow: $shadow;
+  transition: all $transition-duration-normal $transition-timing;
+  
+  &:hover {
+    transform: translateY(-8px);
+    box-shadow: $shadow-xl;
+    
+    .portfolio-item__overlay {
+      opacity: 1;
+      visibility: visible;
+    }
+    
+    .portfolio-item__image {
+      transform: scale(1.05);
+    }
+  }
+  
+  &__image {
+    position: relative;
+    height: 250px;
+    overflow: hidden;
+    transition: transform $transition-duration-normal $transition-timing;
+    
+    @include tablet-up {
+      height: 280px;
+    }
+  }
+  
+  &__placeholder {
+    width: 100%;
+    height: 100%;
+    @include flex-center;
+    background: linear-gradient(135deg, $primary-color, $secondary-color);
+    color: $white;
+    font-size: 48px;
+    
+    @include tablet-up {
+      font-size: 56px;
+    }
+    
+    i {
+      animation: pulse 2s infinite;
+    }
+  }
+  
+  &__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba($primary-color, 0.9), rgba($secondary-color, 0.9));
+    @include flex-column-center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all $transition-duration-normal $transition-timing;
+    text-align: center;
+    padding: $spacing-6;
+  }
+  
+  &__title {
+    color: $white;
+    font-size: $font-size-xl;
+    font-weight: $font-weight-semibold;
+    margin-bottom: $spacing-3;
+    
+    @include mobile {
+      font-size: $font-size-lg;
+    }
+  }
+  
+  &__description {
+    color: rgba($white, 0.9);
+    font-size: $font-size-base;
+    margin-bottom: $spacing-4;
+    
+    @include mobile {
+      font-size: $font-size-sm;
+    }
+  }
+  
+  &__link {
+    width: 50px;
+    height: 50px;
+    @include flex-center;
+    background-color: rgba($white, 0.2);
+    color: $white;
+    border-radius: $border-radius-full;
+    font-size: $font-size-lg;
+    transition: all $transition-duration-normal $transition-timing;
+    backdrop-filter: blur(10px);
+    
+    &:hover {
+      background-color: $white;
+      color: $primary-color;
+      transform: scale(1.1);
+    }
+  }
+  
+  // Hide/show based on category
+  &[data-category] {
+    transition: all $transition-duration-normal $transition-timing;
+  }
+  
+  &.hidden {
+    opacity: 0;
+    transform: scale(0.8);
+    pointer-events: none;
+  }
+  
+  // Staggered animation
+  &:nth-child(1) { animation-delay: 0.1s; }
+  &:nth-child(2) { animation-delay: 0.2s; }
+  &:nth-child(3) { animation-delay: 0.3s; }
+  &:nth-child(4) { animation-delay: 0.4s; }
+  &:nth-child(5) { animation-delay: 0.5s; }
+  &:nth-child(6) { animation-delay: 0.6s; }
+}
+
+// Animations for portfolio
+@keyframes portfolioPhotoSlide {
+  0% {
+    background-position: center center, left top;
+    filter: brightness(1) contrast(1) saturate(1);
+  }
+  20% {
+    background-position: center center, center top;
+    filter: brightness(1.1) contrast(1.05) saturate(1.1);
+  }
+  40% {
+    background-position: center center, right top;
+    filter: brightness(1.2) contrast(1.1) saturate(1.2);
+  }
+  60% {
+    background-position: center center, right bottom;
+    filter: brightness(1.1) contrast(1.05) saturate(1.1);
+  }
+  80% {
+    background-position: center center, left bottom;
+    filter: brightness(1.05) contrast(1.02) saturate(1.05);
+  }
+  100% {
+    background-position: center center, left top;
+    filter: brightness(1) contrast(1) saturate(1);
+  }
+}
+
+@keyframes rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
